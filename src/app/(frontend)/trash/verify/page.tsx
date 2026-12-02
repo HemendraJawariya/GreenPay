@@ -200,6 +200,7 @@ function TrashVerifyPage() {
   };
 
   useEffect(() => {
+    const videoElement = videoRef.current;
     mountedRef.current = true;
     codeReader.current = new BrowserMultiFormatReader();
 
@@ -251,7 +252,13 @@ function TrashVerifyPage() {
 
     return () => {
       mountedRef.current = false;
-      resetToInitialState();
+      scanningRef.current = false;
+      codeReader.current?.reset();
+      if (videoElement?.srcObject) {
+        const stream = videoElement.srcObject as MediaStream;
+        stream.getTracks().forEach((track) => track.stop());
+        videoElement.srcObject = null;
+      }
       codeReader.current = null;
     };
   }, []);

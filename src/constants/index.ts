@@ -12,8 +12,8 @@ export const POINTS_PER_KG: Record<TrashType, number> = {
   OTHER: 1, // Lain-lain sulit didaur ulang
 };
 
-// Conversion rate: 1 point = Rp 50
-export const POINTS_TO_RUPIAH = 50;
+// Conversion rate: 1 point = Rp 1
+export const POINTS_TO_RUPIAH = 1;
 
 // Minimum berat (kg) per transaksi
 export const MIN_WEIGHT = 0.1;

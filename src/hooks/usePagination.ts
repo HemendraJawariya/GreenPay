@@ -37,7 +37,7 @@ export function usePagination<T = unknown>(
   const searchParams = useSearchParams();
   const { startLoading, stopLoading } = useLoading(loadingKey);
 
-  const currentPage = Number(searchParams.get(pageParamKey)) || defaultPage;
+  const currentPage = Number(searchParams?.get(pageParamKey)) || defaultPage;
 
   const [data, setData] = React.useState<T | null | undefined>(null);
   const [pagination, setPagination] = React.useState<Pagination>({
@@ -72,7 +72,7 @@ export function usePagination<T = unknown>(
 
   const updateUrlParam = React.useCallback(
     (key: string, value: string | null) => {
-      const params = new URLSearchParams(searchParams.toString());
+      const params = new URLSearchParams(searchParams?.toString() ?? "");
       if (value) {
         params.set(key, value);
       } else {

@@ -21,10 +21,12 @@ function Leaderboard() {
   const {
     data: leaderboard,
     pagination,
+    isLoading,
     handlePageChange,
   } = usePagination<LeaderboardData>({
     apiEndpoint: "/api/leaderboard",
   });
+  const users = leaderboard?.users ?? [];
 
   return (
     <RootLayout header={<Navbar />} footer={<Footer />}>
@@ -40,7 +42,16 @@ function Leaderboard() {
           {/* content */}
           <div className="w-full max-w-lg space-y-6">
             {/* 1,2,3 rank */}
-            <div className="flex justify-center gap-6 pt-12 md:gap-12">
+            {isLoading && !leaderboard ? (
+              <p className="text-muted-foreground py-12 text-center">
+                Loading rankings...
+              </p>
+            ) : leaderboard && users.length === 0 ? (
+              <p className="text-muted-foreground py-12 text-center">
+                No rankings yet. Check back after users start earning points.
+              </p>
+            ) : users.length > 0 ? (
+              <div className="flex justify-center gap-6 pt-12 md:gap-12">
               <div>
                 <div className="relative w-fit">
                   <Avatar className="h-24 w-24 border-3 border-[#8D8989] shadow-[0_0_20px_#8D8989]">
@@ -55,10 +66,10 @@ function Leaderboard() {
                 </div>
                 <div className="mt-6 max-w-24 text-center">
                   <h2 className="truncate text-xl font-semibold">
-                    {leaderboard?.users[1].name}
+                    {users[1]?.name ?? "—"}
                   </h2>
                   <h3 className="text-primary text-2xl font-semibold">
-                    {leaderboard?.users[1].points} pts
+                    {users[1]?.points.toLocaleString("id-ID") ?? "—"} pts
                   </h3>
                 </div>
               </div>
@@ -77,10 +88,10 @@ function Leaderboard() {
                 </div>
                 <div className="mt-6 max-w-24 text-center">
                   <h2 className="truncate text-xl font-semibold">
-                    {leaderboard?.users[0].name}
+                    {users[0]?.name ?? "—"}
                   </h2>
                   <h3 className="text-primary text-2xl font-semibold">
-                    {leaderboard?.users[0].points} pts
+                    {users[0]?.points.toLocaleString("id-ID") ?? "—"} pts
                   </h3>
                 </div>
               </div>
@@ -99,18 +110,19 @@ function Leaderboard() {
                 </div>
                 <div className="mt-6 max-w-24 text-center">
                   <h2 className="truncate text-xl font-semibold">
-                    {leaderboard?.users[2].name}
+                    {users[2]?.name ?? "—"}
                   </h2>
                   <h3 className="text-primary text-2xl font-semibold">
-                    {leaderboard?.users[2].points} pts
+                    {users[2]?.points.toLocaleString("id-ID") ?? "—"} pts
                   </h3>
                 </div>
               </div>
-            </div>
+              </div>
+            ) : null}
 
             {/* other ranks */}
             <div className="space-y-3">
-              {leaderboard?.users.slice(3).map((user) => (
+              {users.slice(3).map((user) => (
                 <Card key={user.id} className="p-6">
                   <div className="flex justify-between">
                     <div className="flex items-center gap-3">

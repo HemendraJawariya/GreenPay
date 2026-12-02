@@ -14,6 +14,7 @@ export function getRedisClient(): Redis {
       const url = process.env.REDIS_URL || "";
       const parsed = new URL(url);
       const useTls = parsed.protocol === "rediss:" || parsed.protocol === "tls:";
+      const servername = process.env.REDIS_TLS_SERVERNAME || parsed.hostname;
 
       opts.host = parsed.hostname;
       opts.port = parsed.port ? Number(parsed.port) : 6379;
@@ -21,8 +22,8 @@ export function getRedisClient(): Redis {
       if (parsed.password) opts.password = decodeURIComponent(parsed.password);
 
       if (useTls) {
-        opts.tls = { servername: parsed.hostname };
-        console.info(`Redis: enabling TLS SNI servername=${parsed.hostname}`);
+        opts.tls = { servername };
+        console.info(`Redis: enabling TLS SNI servername=${servername}`);
       }
     } catch {
       // ignore URL parse errors and proceed with raw URL

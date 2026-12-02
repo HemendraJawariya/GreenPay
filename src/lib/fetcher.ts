@@ -26,9 +26,9 @@ export async function fetcher<TResponse = unknown, TData = unknown>({
 
     return response.data;
   } catch (error) {
-    console.error(error);
-
     if (error instanceof AxiosError) {
+      if (error.response?.status !== 401) console.error(error);
+
       const message =
         ((error.response?.data as ApiResponse)?.error as string) ||
         "An error occurred";

@@ -1,5 +1,7 @@
 "use client";
 
+export const dynamic = "force-dynamic";
+
 import Footer from "@/components/Footer";
 import RootLayout from "@/components/layouts/RootLayout";
 import Navbar from "@/components/Navbar";

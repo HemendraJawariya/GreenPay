@@ -28,7 +28,9 @@ export const useAuthCheck = () => {
 
         await setUser(data);
       } catch (error) {
-        console.error("Auth check failed:", error);
+        if (!(error instanceof Error) || error.message !== "Unauthenticated") {
+          console.error("Auth check failed:", error);
+        }
         await clearUser();
       } finally {
         stopLoading();

@@ -57,9 +57,9 @@ export function useSearch<T = unknown>(
 
   // Get current URL params
   const currentPage = Number(
-    searchParams.get(pageParamKey) ?? String(defaultPage),
+    searchParams?.get(pageParamKey) ?? String(defaultPage),
   );
-  const currentQuery = searchParams.get(searchParamKey) || "";
+  const currentQuery = searchParams?.get(searchParamKey) || "";
 
   // Component state
   const [searchInput, setSearchInput] = React.useState(currentQuery);
@@ -106,7 +106,7 @@ export function useSearch<T = unknown>(
   // Update URL params
   const updateUrl = React.useCallback(
     (updates: Record<string, string | null>) => {
-      const params = new URLSearchParams(searchParams.toString());
+      const params = new URLSearchParams(searchParams?.toString() ?? "");
 
       Object.entries(updates).forEach(([key, value]) => {
         if (!value || value === "") {
